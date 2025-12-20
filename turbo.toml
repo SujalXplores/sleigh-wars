@@ -1,0 +1,10 @@
+# Snow Down - Turbo Game Configuration
+# A 2D arcade tower defense + shooter hybrid
+
+[canvas]
+width = 320
+height = 240
+
+[game]
+name = "Snow Down"
+description = "Defend Santa's Workshop from waves of evil snowmen!"
