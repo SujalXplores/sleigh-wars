@@ -1,13 +1,13 @@
 [package]
 name = "snow-down"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [lib]
-crate-type = ["rlib"]
+crate-type = ["cdylib"]
 
 [dependencies]
-turbo-genesis-sdk = "5.2.1"  # Turbo game engine SDK
+turbo = { version = "5.0.0", package = "turbo-genesis-sdk" }
 
-[dev-dependencies]
-quickcheck = "1.0"
+[lints.rust]
+unexpected_cfgs = { level = "allow" }

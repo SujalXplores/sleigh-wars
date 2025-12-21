@@ -1,10 +1,8 @@
-# Snow Down - Turbo Game Configuration
-# A 2D arcade tower defense + shooter hybrid
+name = "christmas-blaster"
+version = "0.1.0"
+description = "A Christmas-themed space shooter!"
+authors = ["Anonymous"]
 
 [canvas]
-width = 320
-height = 240
-
-[game]
-name = "Snow Down"
-description = "Defend Santa's Workshop from waves of evil snowmen!"
+width = 256
+height = 144
