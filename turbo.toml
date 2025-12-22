@@ -1,8 +1,7 @@
-name = "christmas-blaster"
+name = "sleigh-wars"
 version = "0.1.0"
-description = "A Christmas-themed space shooter!"
-authors = ["Anonymous"]
+description = "Pilot Santa's weaponized sleigh-starship through a snowy neon galaxy to protect Christmas deliveries!"
 
 [canvas]
 width = 256
-height = 144
+height = 512

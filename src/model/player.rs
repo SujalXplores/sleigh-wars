@@ -106,11 +106,27 @@ impl Player {
 
     pub fn draw(&self) {
         if self.hp > 0 {
+            // Draw boost trail first (behind sleigh)
+            self.draw_boost_trail();
+            
+            // Draw Santa's sleigh
             sprite!(
                 "player",
                 x = self.x,
                 y = self.y,
             );
+            
+            // Draw shield effect when recently hit (golden wreath glow)
+            if self.hit_timer > 0 && self.hit_timer % 4 < 2 {
+                circ!(
+                    x = self.x as i32 + 8,
+                    y = self.y as i32 + 8,
+                    d = 24,
+                    color = 0xffd70044,
+                    border_color = 0xffd700aa,
+                    border_size = 2
+                );
+            }
         }
     }
 
@@ -121,29 +137,52 @@ impl Player {
     }
 
     pub fn draw_hud(&self) {
-        let hud_height = 16;
+        let hud_height = 18;
         let hud_padding = 4;
 
+        // Festive HUD background with candy cane border
         rect!(
             x = -1,
             y = -1,
             w = screen().w() + 2,
             h = hud_height + 2,
-            border_size = 1,
-            color = 0x000000ff,
-            border_color = 0xffffffff,
+            border_size = 2,
+            color = 0x1a0a0aee,
+            border_color = 0xff4444ff,  // Red border
         );
+        
+        // Draw Christmas lights health bar
+        let light_start_x = hud_padding;
+        let light_y = hud_padding + 2;
+        let light_spacing = 10;
+        let max_hp = 3u32;
+        
+        for i in 0..max_hp {
+            let light_x = light_start_x + (i as i32 * light_spacing);
+            let is_lit = i < self.hp;
+            
+            // Light bulb colors cycle: red, green, gold
+            let color = if is_lit {
+                match i % 3 {
+                    0 => 0xff0000ff, // Red
+                    1 => 0x00ff00ff, // Green
+                    _ => 0xffd700ff, // Gold
+                }
+            } else {
+                0x333333ff // Burnt out light
+            };
+            
+            // Draw light bulb
+            rect!(x = light_x, y = light_y, w = 6, h = 8, color = color, border_radius = 2);
+            
+            // Draw wire between lights
+            if i < max_hp - 1 {
+                rect!(x = light_x + 6, y = light_y + 3, w = 4, h = 2, color = 0x228b22ff);
+            }
+        }
 
-        let health_text = format!("HP: {}", self.hp);
-        text!(
-            &health_text,
-            x = hud_padding,
-            y = hud_padding,
-            font = "large",
-            color = 0xffffffff
-        );
-
-        let score_text = format!("SCORE: {:0>5}", self.score);
+        // Score as "Presents Delivered" with gift icon
+        let score_text = format!("GIFTS: {:0>5}", self.score);
         let score_text_x =
             screen().w() as i32 - (score_text.chars().count() as i32 * 8) - hud_padding;
         text!(
@@ -151,7 +190,21 @@ impl Player {
             x = score_text_x,
             y = hud_padding,
             font = "large",
-            color = 0xffffffff
+            color = 0xffd700ff  // Gold color
         );
+    }
+    
+    pub fn draw_boost_trail(&self) {
+        // Draw red/green sparkle trail behind sleigh when moving
+        if self.dx.abs() > 0.1 || self.dy.abs() > 0.1 {
+            let tick = turbo::time::tick() as i32;
+            for i in 0..3 {
+                let trail_x = self.x - (self.dx * (i as f32 + 1.0) * 4.0);
+                let trail_y = self.y + 12.0 - (self.dy * (i as f32 + 1.0) * 2.0);
+                let color = if (tick + i) % 2 == 0 { 0xff0000aa } else { 0x00ff00aa };
+                let size = 3 - i as u32;
+                rect!(x = trail_x as i32, y = trail_y as i32, w = size, h = size, color = color);
+            }
+        }
     }
 }

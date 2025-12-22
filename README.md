@@ -1,49 +1,49 @@
-# 🎄 CHRISTMAS BLASTER 🎄
+# 🎄 SLEIGH WARS: GALACTIC GIFT RUN 🚀
 
-> **A Festive Space Shooter - Save Christmas from the Evil Snowman Invasion!**
+> **Pilot Santa's weaponized sleigh-starship through a snowy neon galaxy to protect Christmas deliveries!**
 
 ![Turbo Game](https://img.shields.io/badge/Turbo-Game-red)
-![Christmas 2024](https://img.shields.io/badge/Christmas-2024-green)
+![Christmas 2025](https://img.shields.io/badge/Christmas-2025-green)
 
 ## 🎮 Game Overview
 
-The Evil Snowman Army has invaded! As Santa, you must blast through waves of enemies, defeat epic bosses, collect power-ups, and save Christmas!
+The galaxy is under attack! Grinch aliens, evil snowmen, and the dreaded Krampus threaten to destroy Christmas forever. As Santa, pilot your rocket-powered sleigh through the Northern Lights, blast enemies with snowballs and candy canes, and deliver presents across the cosmos!
 
 ## ✨ Features
 
 - **15 Waves** of increasing difficulty
-- **Boss Battles** every 5 waves against Frosty the Destroyer
-- **5 Enemy Types** with unique behaviors
+- **Boss Battles** against Giant Krampus Ship & Abominable Snowmonster
+- **5 Enemy Types**: Grinch aliens, evil snowmen, corrupted elves, mischievous penguins
 - **6 Power-ups** to collect
-- **Combo System** for score multipliers
+- **Combo System** for "Presents Delivered" multipliers
 - **Performance Rating** at victory
 
 ## 👾 Enemy Types
 
 | Enemy | Behavior |
 |-------|----------|
-| Basic Snowman | Sine wave movement |
-| Speed Snowman | Fast zigzag pattern |
-| Tank Snowman | Slow, high HP, shoots |
-| Bomber Snowman | Drops bombs downward |
-| Evil Elf | Erratic movement, shoots |
+| Grinch Alien | Sine wave movement |
+| Evil Snowman | Fast zigzag pattern |
+| Tank Snowmonster | Slow, high HP, shoots |
+| Corrupted Elf | Drops fruitcake bombs |
+| Mischievous Penguin | Erratic movement, shoots |
 
 ## ⚡ Power-Ups
 
-- ❤️ **Health** - Restore 1 HP
-- 🟢 **Spread Shot** - 3-way fire
-- 🟡 **Rapid Fire** - Fast shooting
-- 🟣 **Power Shot** - Double damage
-- 💣 **Bomb** - Screen clear ability
-- ⭐ **Extra Life** - +1 max HP
+- ☕ **Hot Cocoa** - Restore 1 HP
+- 🔔 **Golden Bell** - Spread shot (jingle bells)
+- ⭐ **Glowing Star** - Rapid fire upgrade
+- 🎄 **Christmas Tree Bomb** - Ornament explosion (screen clear)
+- 🔴 **Rudolph's Nose** - Speed boost
+- 🍪 **Milk & Cookies** - Extra life
 
 ## 🎮 Controls
 
 | Input | Action |
 |-------|--------|
-| Arrow Keys | Move Santa |
-| A | Fire snowballs |
-| B | Use bomb |
+| Arrow Keys | Move Santa's Sleigh |
+| A | Fire snowballs/candy canes |
+| B | Use Christmas Tree Bomb |
 | Start | Start game |
 
 ## 🚀 How to Run
@@ -88,24 +88,42 @@ cargo build --release --target wasm32-unknown-unknown
 | B GREAT | Less than 10 hits |
 | C GOOD | Completed the game |
 
-## 🎨 Assets Used
+## 🎨 Theme & Assets
 
-All Christmas-themed sprites included:
-- Santa (player)
-- Snowman enemies (basic, speed, tank, bomber)
-- Evil Elf enemy
-- Frosty boss
-- Snowball & candy cane projectiles
-- Heart & coin UI
-- Snow background & snowflake effects
+### Player & Ship
+- 🛷 **Ship** → Santa's rocket-powered sleigh
+- ✨ **Boost Trail** → Glowing red/green sparkles & snow particles
+- 🛡️ **Shield** → Golden Christmas wreath / snow globe bubble
+
+### Weapons & Projectiles
+- ❄️ **Bullets** → Snowballs, candy canes, ornaments
+- 🎁 **Missiles** → Wrapped presents, fruitcakes
+- 🍬 **Laser Beam** → Peppermint spiral beam
+- 🔔 **Spread Shot** → Jingle bells
+
+### Environment
+- 🌌 **Background** → Starry night with Northern Lights, snowy planets
+- ☄️ **Asteroids** → Giant snowballs, frozen comets, ice chunks
+- 🎁 **Collectibles** → Scattered gift boxes, lost toys
+
+### UI & Effects
+- 📊 **Score** → "Presents Delivered"
+- 💡 **Health Bar** → String of Christmas lights (lights go out as damaged)
+- 💥 **Explosions** → Burst of confetti, ribbons, and sparkles
+- 🔤 **Font Style** → Festive, snowy, candy cane striped
+
+### Audio (Planned)
+- 🎵 **BGM** → Upbeat electronic remix of Christmas carols
+- 🔊 **Shooting SFX** → Sleigh bells, whoosh sounds
+- 💫 **Explosion SFX** → Magical "poof" with jingle
 
 ## 🛠️ Technical
 
 - **Engine**: Turbo Game Engine
 - **Language**: Rust
 - **Resolution**: 256x240
-- **SDK**: turbo-genesis-sdk 5.2.1
+- **SDK**: turbo-genesis-sdk 5.0.0
 
 ---
 
-**🎅 Save Christmas! 🎄**
+**🎅 Save the Galaxy, Deliver the Gifts! 🚀🎄**
