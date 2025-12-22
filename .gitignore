@@ -3,7 +3,6 @@
 
 # Rust
 /target
-Cargo.lock
 
 # IDE
 .idea/
@@ -16,7 +15,8 @@ Cargo.lock
 Thumbs.db
 
 # Build artifacts
-*.wasm
 *.wat
 
-/www
+# Turbo CLI (download separately)
+/turbo-cli
+turbo-cli.zip

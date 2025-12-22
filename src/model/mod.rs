@@ -1,13 +1,11 @@
 use super::*;
 
 mod enemy;
-pub use enemy::*;
-
 mod player;
-pub use player::*;
-
-mod projectile;
-pub use projectile::*;
-
 mod powerup;
+mod projectile;
+
+pub use enemy::*;
+pub use player::*;
 pub use powerup::*;
+pub use projectile::*;
