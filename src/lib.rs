@@ -100,6 +100,9 @@ impl GameState {
             // Enter to restart
             if kb.enter().just_pressed() {
                 *self = Self::new();
+                self.start_game();
+            } else if kb.key_m().just_pressed() {
+                *self = Self::new();
             }
             return;
         }
@@ -726,7 +729,7 @@ impl GameState {
         );
 
         let box_y = center_y - 70;
-        let box_height = 140;
+        let box_height = 180;
 
         // Outer glow - Christmas red
         rect!(
@@ -831,6 +834,24 @@ impl GameState {
             y = btn_y + 6,
             color = 0xffffffff
         );
+
+        let btn2_y = btn_y + 30;
+        rect!(
+            x = center_x - 60,
+            y = btn2_y,
+            w = 120,
+            h = 22,
+            color = 0x1e563188,
+            border_color = 0x2d8b47ff,
+            border_size = 1,
+            border_radius = 4
+        );
+        text!(
+            "[M] MAIN MENU",
+            x = center_x - 40,
+            y = btn2_y + 6,
+            color = 0xffffffff
+        );
     }
 
     fn draw_paused_screen(&self) {
@@ -892,4 +913,5 @@ impl GameState {
             color = 0xffffffff
         );
     }
+
 }

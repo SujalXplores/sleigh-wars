@@ -187,8 +187,11 @@ impl Player {
     }
 
     pub fn take_damage(&mut self, damage: u32) {
-        self.hp = self.hp.saturating_sub(damage);
-        camera::shake(5.0);
+        let new_hp = self.hp.saturating_sub(damage);
+        if new_hp > 0 {
+            camera::shake(5.0);
+        }
+        self.hp = new_hp;
         self.hit_timer = HIT_INVULNERABILITY;
     }
 
