@@ -145,16 +145,6 @@ impl Enemy {
             EnemyType::CorruptedElf => self.draw_elf(tick),
             EnemyType::MischievousPenguin => self.draw_penguin(tick),
         }
-
-        if self.hit_timer > 0 && self.hit_timer % 4 < 2 {
-            rect!(
-                x = self.hitbox.x(),
-                y = self.hitbox.y(),
-                w = 16,
-                h = 16,
-                color = 0xffffff88
-            );
-        }
     }
 
     fn draw_snowman(&self, tick: i32) {

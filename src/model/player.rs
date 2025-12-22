@@ -184,17 +184,6 @@ impl Player {
 
         self.draw_boost_trail();
         sprite!("santa_sleigh", x = self.x, y = self.y, w = 40, h = 40);
-
-        if self.hit_timer > 0 && self.hit_timer % 4 < 2 {
-            circ!(
-                x = self.x as i32 + 16,
-                y = self.y as i32 + 16,
-                d = 36,
-                color = 0xffd70044,
-                border_color = 0xffd700aa,
-                border_size = 2
-            );
-        }
     }
 
     pub fn take_damage(&mut self, damage: u32) {

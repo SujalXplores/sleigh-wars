@@ -18,6 +18,13 @@ pub enum ProjectileOwner {
 }
 
 #[turbo::serialize]
+#[derive(PartialEq)]
+pub enum HitTarget {
+    Player,
+    Enemy,
+}
+
+#[turbo::serialize]
 pub struct Projectile {
     pub hitbox: Bounds,
     x: f32,
@@ -28,6 +35,7 @@ pub struct Projectile {
     pub destroyed: bool,
     pub damage: u32,
     pub projectile_owner: ProjectileOwner,
+    pub hit_target: Option<HitTarget>,
 }
 
 impl Projectile {
@@ -48,6 +56,7 @@ impl Projectile {
             collided: false,
             damage: 1,
             projectile_owner,
+            hit_target: None,
         }
     }
 
@@ -93,6 +102,7 @@ impl Projectile {
     fn check_player_collision(&mut self, player: &mut Player) {
         if self.hitbox.intersects(&player.hitbox) && player.hp > 0 && player.hit_timer == 0 {
             player.take_damage(self.damage);
+            self.hit_target = Some(HitTarget::Player);
             self.collided = true;
             self.destroyed = true;
         }
@@ -107,6 +117,7 @@ impl Projectile {
         for enemy in enemies.iter_mut() {
             if self.hitbox.intersects(&enemy.hitbox) && !enemy.destroyed {
                 enemy.take_damage(player, self.damage, powerups);
+                self.hit_target = Some(HitTarget::Enemy);
                 self.collided = true;
                 self.destroyed = true;
                 break;
@@ -129,9 +140,10 @@ impl Projectile {
     }
 
     fn draw_hit_effect(&self, tick: i32) {
-        let hit_sprite = match self.projectile_owner {
-            ProjectileOwner::Player => "projectile_player_hit",
-            ProjectileOwner::Enemy => "projectile_enemy_hit",
+        let hit_sprite = match self.hit_target {
+            Some(HitTarget::Player) => "projectile_player_hit",
+            Some(HitTarget::Enemy) => "projectile_enemy_hit",
+            None => "projectile_player_hit", // fallback, shouldn't happen
         };
         sprite!(hit_sprite, x = self.x, y = self.y);
 
