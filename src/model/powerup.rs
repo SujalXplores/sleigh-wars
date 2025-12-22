@@ -34,7 +34,7 @@ impl PowerUpType {
 
     const fn duration(&self) -> u32 {
         match self {
-            Self::SantaHat => 600,
+            Self::SantaHat => 1200,
             Self::CandyStick => 480,
             _ => 0,
         }
