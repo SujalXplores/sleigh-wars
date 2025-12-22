@@ -53,6 +53,14 @@ impl Player {
         }
     }
 
+    pub fn x(&self) -> f32 {
+        self.x
+    }
+
+    pub fn y(&self) -> f32 {
+        self.y
+    }
+
     pub fn update(&mut self, projectiles: &mut Vec<Projectile>) {
         if self.hp == 0 {
             self.hit_timer = self.hit_timer.saturating_sub(1);

@@ -81,9 +81,9 @@ impl Enemy {
         }
     }
 
-    pub fn update(&mut self, projectiles: &mut Vec<Projectile>, _powerups: &mut Vec<PowerUp>) {
+    pub fn update(&mut self, projectiles: &mut Vec<Projectile>, _powerups: &mut Vec<PowerUp>, player: &Player) {
         self.update_movement();
-        self.try_shoot(projectiles);
+        self.try_shoot(projectiles, player);
         self.check_bounds();
         self.hitbox = self.hitbox.position(self.x, self.y);
         self.hit_timer = self.hit_timer.saturating_sub(1);
@@ -113,13 +113,14 @@ impl Enemy {
         }
     }
 
-    fn try_shoot(&self, projectiles: &mut Vec<Projectile>) {
+    fn try_shoot(&self, projectiles: &mut Vec<Projectile>, player: &Player) {
         if random::u32() % self.enemy_type.shoot_chance() == 0 {
+            let angle = ((player.y() - self.y).atan2(player.x() - self.x)).to_degrees();
             projectiles.push(Projectile::new(
                 self.x + (self.hitbox.w() as f32 * 0.5) - 3.0,
                 self.y + self.hitbox.h() as f32,
                 2.5,
-                90.0,
+                angle,
                 ProjectileOwner::Enemy,
             ));
         }

@@ -152,7 +152,7 @@ impl GameState {
 
     fn update_entities(&mut self) {
         self.enemies.retain_mut(|enemy| {
-            enemy.update(&mut self.projectiles, &mut self.powerups);
+            enemy.update(&mut self.projectiles, &mut self.powerups, &self.player);
             !enemy.destroyed
         });
         self.projectiles.retain_mut(|projectile| {
