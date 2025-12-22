@@ -89,6 +89,21 @@ src/
 - **Target**: WebAssembly
 - **SDK**: turbo-genesis-sdk 5.2.1
 
+## Credits
+
+### Assets
+- Sprites and graphics sourced from:
+  - [Itch.io](https://itch.io/)
+  - [Craftpix](https://craftpix.net/)
+  - [Game Art 2D](https://www.gameart2d.com/)
+
+### Development
+- Built with [Turbo Game Engine](https://github.com/super-turbo-society/turbo)
+- Rust programming language
+
+## License
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for more details.
+
 ---
 
 **🎅 Save the Galaxy, Deliver the Gifts! 🚀🎄**
