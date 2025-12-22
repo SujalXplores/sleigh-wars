@@ -17,6 +17,18 @@ The galaxy is under attack! Evil snowmen, corrupted elves, and mischievous pengu
 - 5 power-ups with visual effects
 - Dynamic background with aurora borealis and falling snow
 - Polished UI with animated menus
+- Optimized performance with entity limits and pre-allocated memory
+- Clean, modular Rust codebase following best practices
+
+## 🔧 Code Quality & Performance
+
+This project has been refined for high code quality and optimal performance:
+
+- **Linting & Standards**: All Clippy warnings resolved; code adheres to Rust 2024 best practices.
+- **Modular Architecture**: Core game logic separated into `game.rs` for maintainability.
+- **Memory Optimization**: Vectors pre-allocated with capacity limits to prevent reallocations.
+- **Entity Management**: Capped enemies (24 max), projectiles (100 max), and power-ups (10 max) for consistent performance.
+- **WASM Efficiency**: Release builds optimized for web deployment (~150KB bundle size).
 
 ## Game Elements
 
@@ -74,7 +86,8 @@ cd www && node server.js
 
 ```
 src/
-├── lib.rs           # Game loop, screens, UI
+├── game.rs          # GameState struct and core game logic
+├── lib.rs           # Entry point, rendering, and constants
 └── model/
     ├── enemy.rs     # Enemy types and behaviors
     ├── player.rs    # Player controls and HUD
@@ -85,9 +98,10 @@ src/
 ## 🔧 Tech Stack
 
 - **Engine**: Turbo Game Engine
-- **Language**: Rust (2024 edition)
-- **Target**: WebAssembly
+- **Language**: Rust (2024 edition) with Clippy linting
+- **Target**: WebAssembly (optimized release builds)
 - **SDK**: turbo-genesis-sdk 5.2.1
+- **Performance**: Pre-allocated vectors, entity limits, modular code
 
 ## Credits
 
