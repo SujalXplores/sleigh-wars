@@ -1,4 +1,4 @@
-# 🎄 SLEIGH WARS: GALACTIC GIFT RUN 🚀
+# 🎄 SLEIGH WARS: GALACTIC GIFT RUN
 
 > Pilot Santa's weaponized sleigh-starship through a snowy neon galaxy to protect Christmas deliveries!
 
