@@ -11,7 +11,6 @@ const POWERUP_DROP_CHANCE: u32 = 20;
 
 #[turbo::serialize]
 pub enum EnemyType {
-    GrinchAlien,
     EvilSnowman,
     CorruptedElf,
     MischievousPenguin,
@@ -20,7 +19,6 @@ pub enum EnemyType {
 impl EnemyType {
     const fn hp(&self) -> u32 {
         match self {
-            Self::GrinchAlien => 4,
             Self::EvilSnowman => 6,
             Self::CorruptedElf => 3,
             Self::MischievousPenguin => 2,
@@ -29,7 +27,6 @@ impl EnemyType {
 
     const fn points(&self) -> u32 {
         match self {
-            Self::GrinchAlien => 15,
             Self::EvilSnowman => 25,
             Self::CorruptedElf => 20,
             Self::MischievousPenguin => 10,
@@ -38,7 +35,6 @@ impl EnemyType {
 
     const fn shoot_chance(&self) -> u32 {
         match self {
-            Self::GrinchAlien => 300,
             Self::EvilSnowman => 400,
             Self::CorruptedElf => 150,
             Self::MischievousPenguin => 250,
@@ -47,7 +43,6 @@ impl EnemyType {
 
     const fn speed(&self) -> f32 {
         match self {
-            Self::GrinchAlien => 0.6,
             Self::EvilSnowman => 0.8,
             Self::CorruptedElf => 0.4,
             Self::MischievousPenguin => 0.7,
@@ -99,10 +94,6 @@ impl Enemy {
         let speed = self.enemy_type.speed();
 
         match self.enemy_type {
-            EnemyType::GrinchAlien => {
-                self.y += speed;
-                self.x = self.start_x + (elapsed * 0.05).sin() * 30.0;
-            }
             EnemyType::EvilSnowman => {
                 self.y += speed;
                 let zigzag = ((elapsed / 20.0) as i32 % 2) as f32;
@@ -150,7 +141,6 @@ impl Enemy {
         let tick = turbo::time::tick() as i32;
 
         match self.enemy_type {
-            EnemyType::GrinchAlien => self.draw_grinch(tick),
             EnemyType::EvilSnowman => self.draw_snowman(tick),
             EnemyType::CorruptedElf => self.draw_elf(tick),
             EnemyType::MischievousPenguin => self.draw_penguin(tick),
@@ -165,19 +155,6 @@ impl Enemy {
                 color = 0xffffff88
             );
         }
-    }
-
-    fn draw_grinch(&self, tick: i32) {
-        sprite!("turret", x = self.hitbox.x(), y = self.hitbox.y());
-        let glow = ((tick as f32 * 0.1).sin() * 15.0) as u32;
-        rect!(
-            x = self.hitbox.x() - 2,
-            y = self.hitbox.y() - 2,
-            w = 20,
-            h = 20,
-            color = 0x00ff0020 + (glow << 24),
-            border_radius = 4
-        );
     }
 
     fn draw_snowman(&self, tick: i32) {

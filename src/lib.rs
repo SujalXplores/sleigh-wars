@@ -167,10 +167,10 @@ impl GameState {
             return;
         }
         let enemy_type = match random::u32() % 10 {
-            0..=3 => EnemyType::GrinchAlien,
-            4..=5 => EnemyType::EvilSnowman,
-            6..=7 => EnemyType::CorruptedElf,
-            _ => EnemyType::MischievousPenguin,
+            0..=1 => EnemyType::EvilSnowman,
+            2..=3 => EnemyType::CorruptedElf,
+            4..=5 => EnemyType::MischievousPenguin,
+            _ => EnemyType::EvilSnowman,
         };
         self.enemies.push(Enemy::new(enemy_type));
     }
@@ -262,7 +262,6 @@ impl GameState {
         let tick = time::tick() as i32;
         let center_x = screen().w() as i32 / 2;
 
-        // Removed santa sleigh from above title
         self.draw_title_panel(center_x, tick);
         self.draw_menu_buttons(center_x, tick);
         self.draw_navigation_hints(center_x);
@@ -276,7 +275,7 @@ impl GameState {
     }
 
     fn draw_title_panel(&self, center_x: i32, _tick: i32) {
-        let title_y = 100;
+        let title_y = 20;
 
         // Outer glow - Christmas red
         rect!(

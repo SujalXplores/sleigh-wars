@@ -8,11 +8,11 @@
 
 ## 🎮 Overview
 
-The galaxy is under attack! Grinch aliens, evil snowmen, corrupted elves, and mischievous penguins threaten to destroy Christmas forever. As Santa, pilot your rocket-powered sleigh through the Northern Lights, blast enemies with snowballs and candy canes, and deliver presents across the cosmos!
+The galaxy is under attack! Evil snowmen, corrupted elves, and mischievous penguins threaten to destroy Christmas forever. As Santa, pilot your rocket-powered sleigh through the Northern Lights, blast enemies with snowballs and candy canes, and deliver presents across the cosmos!
 
 ## ✨ Features
 
-- 4 unique enemy types with distinct behaviors
+- 3 unique enemy types with distinct behaviors
 - 5 power-ups with visual effects
 - Dynamic background with aurora borealis and falling snow
 - Polished UI with animated menus
