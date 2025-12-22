@@ -20,3 +20,6 @@ Thumbs.db
 # Turbo CLI (download separately)
 /turbo-cli
 turbo-cli.zip
+
+# Turbo local storage (dev only)
+.local-storage/

@@ -17,6 +17,7 @@ The galaxy is under attack! Evil snowmen, corrupted elves, and mischievous pengu
 - 5 power-ups with visual effects
 - Dynamic background with aurora borealis and falling snow
 - Polished UI with animated menus
+- Persistent high scores (saves locally on desktop, localStorage on web)
 - Optimized performance with entity limits and pre-allocated memory
 - Clean, modular Rust codebase following best practices
 
@@ -86,10 +87,10 @@ cd www && node server.js
 
 ```
 src/
-├── game.rs          # GameState struct and core game logic
 ├── lib.rs           # Entry point, rendering, and constants
 └── model/
     ├── enemy.rs     # Enemy types and behaviors
+    ├── highscores.rs # Persistent high score system
     ├── player.rs    # Player controls and HUD
     ├── powerup.rs   # Power-up system
     └── projectile.rs # Projectile physics

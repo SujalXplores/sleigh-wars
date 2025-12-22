@@ -31,6 +31,9 @@ struct GameState {
     enemies: Vec<Enemy>,
     projectiles: Vec<Projectile>,
     powerups: Vec<PowerUp>,
+    high_scores: HighScores,
+    is_new_high_score: bool,
+    score_saved: bool,
 }
 
 impl GameState {
@@ -43,6 +46,9 @@ impl GameState {
             enemies: vec![],
             projectiles: vec![],
             powerups: vec![],
+            high_scores: HighScores::load_from_storage(),
+            is_new_high_score: false,
+            score_saved: false,
         }
     }
 
@@ -90,12 +96,23 @@ impl GameState {
         let kb = keyboard::get();
         
         if self.player.hp == 0 {
+            // Save score on death (only once)
+            if !self.score_saved {
+                self.is_new_high_score = self.high_scores.is_new_high_score(self.player.score);
+                self.high_scores.add_score(self.player.score);
+                self.score_saved = true;
+            }
+            
             // Enter to restart
             if kb.enter().just_pressed() {
+                let high_scores = self.high_scores.clone();
                 *self = Self::new();
+                self.high_scores = high_scores;
                 self.start_game();
             } else if kb.key_m().just_pressed() {
+                let high_scores = self.high_scores.clone();
                 *self = Self::new();
+                self.high_scores = high_scores;
             }
             return;
         }
@@ -124,6 +141,8 @@ impl GameState {
     fn start_game(&mut self) {
         self.screen = Screen::Game;
         self.start_tick = time::tick();
+        self.score_saved = false;
+        self.is_new_high_score = false;
     }
 
     fn handle_bomb(&mut self) {
@@ -259,6 +278,7 @@ impl GameState {
         let center_x = screen().w() as i32 / 2;
 
         self.draw_title_panel(center_x, tick);
+        self.draw_high_score_panel(center_x);
         self.draw_menu_buttons(center_x, tick);
         self.draw_navigation_hints(center_x);
 
@@ -461,6 +481,42 @@ impl GameState {
         text!("Select", x = 67, y = hint_y + 4, color = 0xaaaaaaff);
         text!("[Enter]", x = 120, y = hint_y + 4, color = 0xffd700ff);
         text!("OK", x = 170, y = hint_y + 4, color = 0xaaaaaaff);
+    }
+
+    fn draw_high_score_panel(&self, center_x: i32) {
+        let y = 170;
+        let best = self.high_scores.best();
+        
+        if best == 0 {
+            return;
+        }
+
+        rect!(
+            x = center_x - 60,
+            y = y,
+            w = 120,
+            h = 36,
+            color = 0x0d1f1288,
+            border_color = 0xffd70066,
+            border_size = 1,
+            border_radius = 6
+        );
+
+        text!(
+            "BEST SCORE",
+            x = center_x - 30,
+            y = y + 6,
+            color = 0xffd700aa
+        );
+
+        let score_text = format!("{}", best);
+        text!(
+            &score_text,
+            x = center_x - (score_text.chars().count() as i32 * 4),
+            y = y + 18,
+            font = "large",
+            color = 0xffffffff
+        );
     }
 
     fn draw_how_to_play_screen(&self) {
@@ -721,8 +777,8 @@ impl GameState {
             color = 0x000000aa
         );
 
-        let box_y = center_y - 70;
-        let box_height = 180;
+        let box_y = center_y - 85;
+        let box_height = 210;
 
         // Outer glow - Christmas red
         rect!(
@@ -762,13 +818,25 @@ impl GameState {
             color = 0xc41515ff
         );
 
-        text!(
-            ":(",
-            x = center_x - 8,
-            y = box_y + 38,
-            font = "large",
-            color = 0x888888ff
-        );
+        // New high score celebration
+        if self.is_new_high_score {
+            let tick = time::tick() as i32;
+            let flash_color = if (tick / 8) % 2 == 0 { 0xffd700ff } else { 0xff8800ff };
+            text!(
+                "NEW HIGH SCORE!",
+                x = center_x - 45,
+                y = box_y + 38,
+                color = flash_color
+            );
+        } else {
+            text!(
+                ":(",
+                x = center_x - 8,
+                y = box_y + 38,
+                font = "large",
+                color = 0x888888ff
+            );
+        }
 
         rect!(
             x = 40,
@@ -796,6 +864,24 @@ impl GameState {
             color = 0xffffffff
         );
 
+        // Best score display
+        let best = self.high_scores.best();
+        if best > 0 {
+            text!(
+                "BEST:",
+                x = center_x - 30,
+                y = box_y + 92,
+                color = 0xaaaaaa88
+            );
+            let best_text = format!("{}", best);
+            text!(
+                &best_text,
+                x = center_x + 4,
+                y = box_y + 92,
+                color = 0xffd700aa
+            );
+        }
+
         let messages = [
             "Christmas needs you!",
             "Try again, Santa!",
@@ -806,11 +892,11 @@ impl GameState {
         text!(
             msg,
             x = center_x - (msg.chars().count() as i32 * 3),
-            y = box_y + 95,
+            y = box_y + 110,
             color = 0x2d8b47ff
         );
 
-        let btn_y = box_y + 112;
+        let btn_y = box_y + 130;
         rect!(
             x = center_x - 60,
             y = btn_y,
