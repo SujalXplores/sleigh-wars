@@ -4,125 +4,114 @@
 
 ![Turbo Game](https://img.shields.io/badge/Turbo-Game-red)
 ![Christmas 2025](https://img.shields.io/badge/Christmas-2025-green)
+![Resolution](https://img.shields.io/badge/Resolution-256x512-blue)
 
 ## 🎮 Game Overview
 
-The galaxy is under attack! Grinch aliens, evil snowmen, and the dreaded Krampus threaten to destroy Christmas forever. As Santa, pilot your rocket-powered sleigh through the Northern Lights, blast enemies with snowballs and candy canes, and deliver presents across the cosmos!
+The galaxy is under attack! Grinch aliens, evil snowmen, corrupted elves, and mischievous penguins threaten to destroy Christmas forever. As Santa, pilot your rocket-powered sleigh through the Northern Lights, blast enemies with snowballs and candy canes, and deliver presents across the cosmos!
+
+**Endless Survival Action** - How many gifts can you deliver before the Grinch wins?
 
 ## ✨ Features
 
-- **15 Waves** of increasing difficulty
-- **Boss Battles** against Giant Krampus Ship & Abominable Snowmonster
-- **5 Enemy Types**: Grinch aliens, evil snowmen, corrupted elves, mischievous penguins
-- **6 Power-ups** to collect
-- **Combo System** for "Presents Delivered" multipliers
-- **Performance Rating** at victory
+- **Endless Gameplay** - Survive as long as possible in this infinite runner-style shooter
+- **4 Enemy Types** - Face increasingly challenging alien invaders
+- **5 Power-ups** - Collect magical Christmas items to boost your sleigh
+- **Dynamic Background** - Twinkling stars, aurora borealis, and falling snow
+- **Pause System** - Take a break during intense battles
+- **Retro Pixel Art** - Charming 256x512 resolution graphics
 
 ## 👾 Enemy Types
 
-| Enemy | Behavior |
-|-------|----------|
-| Grinch Alien | Sine wave movement |
-| Evil Snowman | Fast zigzag pattern |
-| Tank Snowmonster | Slow, high HP, shoots |
-| Corrupted Elf | Drops fruitcake bombs |
-| Mischievous Penguin | Erratic movement, shoots |
+| Enemy | Behavior | HP | Difficulty |
+|-------|----------|----|------------|
+| 👽 **Grinch Alien** | Sine wave movement, basic threat | 4 | Easy |
+| ☃️ **Evil Snowman** | Fast zigzag pattern, hard to hit | 6 | Medium |
+| 🧝 **Corrupted Elf** | Drops fruitcake bombs, shoots frequently | 3 | Hard |
+| 🐧 **Mischievous Penguin** | Erratic movement, unpredictable | 2 | Medium |
 
 ## ⚡ Power-Ups
 
-- ☕ **Hot Cocoa** - Restore 1 HP
-- 🔔 **Golden Bell** - Spread shot (jingle bells)
-- ⭐ **Glowing Star** - Rapid fire upgrade
-- 🎄 **Christmas Tree Bomb** - Ornament explosion (screen clear)
-- 🔴 **Rudolph's Nose** - Speed boost
-- 🍪 **Milk & Cookies** - Extra life
+Collect falling Christmas items to power up your sleigh!
+
+| Power-up | Effect | Duration | Rarity |
+|----------|--------|----------|--------|
+| 🍪 **Cookies** | Restore 1 HP instantly | Instant | Common (35%) |
+| 🎩 **Santa Hat** | Triple spread shot | 10 seconds | Uncommon (20%) |
+| 💡 **Light Bulb** | Screen-clearing bomb (stored) | Stored | Rare (15%) |
+| ⭐ **Star** | Extra life (+1 max HP) | Permanent | Very Rare (10%) |
+| 🍭 **Candy Stick** | Speed boost | 8 seconds | Uncommon (20%) |
 
 ## 🎮 Controls
 
 | Input | Action |
 |-------|--------|
-| Arrow Keys | Move Santa's Sleigh |
-| A | Fire snowballs/candy canes |
-| B | Use Christmas Tree Bomb |
-| Start | Start game |
+| ⬆️⬇️⬅️➡️ **Arrow Keys** | Move Santa's Sleigh |
+| 🅰️ **A** / **Z** | Fire snowballs/candy canes |
+| 🅱️ **B** / **X** | Use Christmas Tree Bomb |
+| 🎮 **Start** / **Enter** | Start game / Pause during game |
 
 ## 🚀 How to Run
 
 ### Prerequisites
 - Rust with `wasm32-unknown-unknown` target
 - [Turbo CLI](https://github.com/super-turbo-society/turbo-cli/releases) (v0.9.0+)
-- Python 3 (for local server)
+- Node.js (for local server)
 
-### Build & Run (Windows)
+### Quick Start (One Command)
 
-1. **Download Turbo CLI** from releases and extract it
+Run the included PowerShell script:
 
-2. **Export the game** to web format:
+```powershell
+.\build_and_run.ps1
+```
+
+This will build the WASM, export to web format, and start the server at `http://localhost:8080`.
+
+### Manual Steps
+
+1. **Build WASM**:
+```bash
+cargo build --release --target wasm32-unknown-unknown
+```
+
+2. **Export to web** (requires Turbo CLI):
 ```bash
 .\turbo-cli\turbo-0.9.0-x86_64-pc-windows-gnu\turbo.exe export . -o www
 ```
 
-3. **Start local server**:
+3. **Start server**:
 ```bash
 cd www
-python -m http.server 8080
+node server.js
 ```
 
 4. **Open browser** at `http://localhost:8080`
 
-### Quick Commands
-```bash
-# Build only (creates WASM)
-cargo build --release --target wasm32-unknown-unknown
+## 🎨 Visual Effects
 
-# Export to www folder (compiles + bundles assets into main.turbo)
-.\path\to\turbo.exe export . -o www
-```
+### 🌌 Dynamic Background
+- **Twinkling Stars**: 30 randomly positioned stars that pulse with varying brightness
+- **Northern Lights**: Three animated aurora waves in green, purple, and cyan
+- **Falling Snow**: 20 particles drifting down with realistic movement
 
-## 🏅 Performance Ratings
+### 🎅 Player Effects
+- **Sleigh Trail**: Red and green sparkles when moving
+- **Shield Glow**: Golden wreath effect when recently hit
+- **Power-up Indicators**: HUD icons with timer bars for active boosts
 
-| Rating | Criteria |
-|--------|----------|
-| S+ PERFECT | No damage taken |
-| A EXCELLENT | Less than 5 hits |
-| B GREAT | Less than 10 hits |
-| C GOOD | Completed the game |
-
-## 🎨 Theme & Assets
-
-### Player & Ship
-- 🛷 **Ship** → Santa's rocket-powered sleigh
-- ✨ **Boost Trail** → Glowing red/green sparkles & snow particles
-- 🛡️ **Shield** → Golden Christmas wreath / snow globe bubble
-
-### Weapons & Projectiles
-- ❄️ **Bullets** → Snowballs, candy canes, ornaments
-- 🎁 **Missiles** → Wrapped presents, fruitcakes
-- 🍬 **Laser Beam** → Peppermint spiral beam
-- 🔔 **Spread Shot** → Jingle bells
-
-### Environment
-- 🌌 **Background** → Starry night with Northern Lights, snowy planets
-- ☄️ **Asteroids** → Giant snowballs, frozen comets, ice chunks
-- 🎁 **Collectibles** → Scattered gift boxes, lost toys
-
-### UI & Effects
-- 📊 **Score** → "Presents Delivered"
-- 💡 **Health Bar** → String of Christmas lights (lights go out as damaged)
-- 💥 **Explosions** → Burst of confetti, ribbons, and sparkles
-- 🔤 **Font Style** → Festive, snowy, candy cane striped
-
-### Audio (Planned)
-- 🎵 **BGM** → Upbeat electronic remix of Christmas carols
-- 🔊 **Shooting SFX** → Sleigh bells, whoosh sounds
-- 💫 **Explosion SFX** → Magical "poof" with jingle
+### 💥 Combat Effects
+- **Projectile Trails**: Snowball sparkles and enemy smoke particles
+- **Hit Explosions**: Confetti bursts with festive colors
+- **Screen Shake**: Camera effects for bombs and damage
 
 ## 🛠️ Technical
 
 - **Engine**: Turbo Game Engine
 - **Language**: Rust
-- **Resolution**: 256x240
+- **Resolution**: 256x512
 - **SDK**: turbo-genesis-sdk 5.0.0
+- **Target**: WebAssembly (WASM)
 
 ---
 

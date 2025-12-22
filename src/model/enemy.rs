@@ -49,7 +49,7 @@ impl Enemy {
         }
     }
 
-    pub fn update(&mut self, projectiles: &mut Vec<Projectile>) {
+    pub fn update(&mut self, projectiles: &mut Vec<Projectile>, powerups: &mut Vec<PowerUp>) {
         let elapsed = (turbo::time::tick() - self.spawn_tick) as f32;
         
         // Different movement patterns based on enemy type
@@ -109,29 +109,89 @@ impl Enemy {
         self.hitbox = self.hitbox.position(self.x, self.y);
         self.hit_timer = self.hit_timer.saturating_sub(1);
     }
+    
+    /// Spawn a power-up at enemy position (called when enemy dies)
+    pub fn maybe_spawn_powerup(&self, powerups: &mut Vec<PowerUp>) {
+        // 20% chance to drop a power-up
+        if random::u32() % 100 < 20 {
+            powerups.push(PowerUp::new(self.x, self.y));
+        }
+    }
 
     pub fn draw(&self) {
-        // Draw enemy sprite (using turret for now, can be replaced with themed sprites)
-        sprite!(
-            "turret",
-            x = self.hitbox.x(),
-            y = self.hitbox.y(),
-        );
+        let tick = turbo::time::tick() as i32;
         
-        // Draw colored overlay based on enemy type for visual distinction
-        let overlay_color = match self.enemy_type {
-            EnemyType::GrinchAlien => 0x00ff0033,      // Green tint
-            EnemyType::EvilSnowman => 0xffffff33,      // White tint
-            EnemyType::CorruptedElf => 0xff000033,     // Red tint
-            EnemyType::MischievousPenguin => 0x0066ff33, // Blue tint
-        };
-        rect!(
-            x = self.hitbox.x() as i32,
-            y = self.hitbox.y() as i32,
-            w = 16,
-            h = 16,
-            color = overlay_color
-        );
+        // Draw different Christmas-themed sprites for each enemy type
+        match self.enemy_type {
+            EnemyType::GrinchAlien => {
+                // Green Grinch alien - uses turret with green glow
+                sprite!(
+                    "turret",
+                    x = self.hitbox.x(),
+                    y = self.hitbox.y(),
+                );
+                // Green aura effect
+                let glow = ((tick as f32 * 0.1).sin() * 15.0) as u32;
+                rect!(
+                    x = self.hitbox.x() as i32 - 2,
+                    y = self.hitbox.y() as i32 - 2,
+                    w = 20,
+                    h = 20,
+                    color = 0x00ff0020 + (glow << 24),
+                    border_radius = 4
+                );
+            }
+            EnemyType::EvilSnowman => {
+                // Evil snowman with icy effect
+                sprite!(
+                    "snowman",
+                    x = self.hitbox.x(),
+                    y = self.hitbox.y(),
+                );
+                // Icy sparkle particles
+                if tick % 8 < 4 {
+                    let spark_x = self.hitbox.x() as i32 + (tick % 12) - 2;
+                    let spark_y = self.hitbox.y() as i32 + ((tick / 3) % 10);
+                    rect!(x = spark_x, y = spark_y, w = 2, h = 2, color = 0x88ddffcc);
+                }
+            }
+            EnemyType::CorruptedElf => {
+                // Corrupted elf with red glow
+                sprite!(
+                    "elf",
+                    x = self.hitbox.x(),
+                    y = self.hitbox.y(),
+                );
+                // Menacing red pulse
+                let pulse = ((tick as f32 * 0.15).sin() * 20.0) as u32;
+                rect!(
+                    x = self.hitbox.x() as i32,
+                    y = self.hitbox.y() as i32,
+                    w = 16,
+                    h = 16,
+                    color = 0xff000015 + (pulse << 24)
+                );
+            }
+            EnemyType::MischievousPenguin => {
+                // Mischievous penguin with bouncy effect
+                let bounce = ((tick as f32 * 0.2).sin() * 2.0) as i32;
+                sprite!(
+                    "penguin",
+                    x = self.hitbox.x(),
+                    y = self.hitbox.y() as i32 + bounce,
+                );
+                // Scarf flutter
+                if tick % 10 < 5 {
+                    rect!(
+                        x = self.hitbox.x() as i32 + 12,
+                        y = self.hitbox.y() as i32 + bounce + 6,
+                        w = 4,
+                        h = 2,
+                        color = 0xff4444cc
+                    );
+                }
+            }
+        }
         
         // Flash white when hit
         if self.hit_timer > 0 && self.hit_timer % 4 < 2 {
@@ -145,7 +205,7 @@ impl Enemy {
         }
     }
 
-    pub fn take_damage(&mut self, player: &mut Player, damage: u32) {
+    pub fn take_damage(&mut self, player: &mut Player, damage: u32, powerups: &mut Vec<PowerUp>) {
         self.hp = self.hp.saturating_sub(damage);
         self.hit_timer = 15;
         if self.hp == 0 {
@@ -158,6 +218,9 @@ impl Enemy {
                 EnemyType::MischievousPenguin => 10,
             };
             player.score += points;
+            
+            // Chance to spawn power-up
+            self.maybe_spawn_powerup(powerups);
         }
     }
 }

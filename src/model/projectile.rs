@@ -25,7 +25,7 @@ pub struct Projectile {
 impl Projectile {
     pub fn new(x: f32, y: f32, velocity: f32, angle: f32, projectile_owner: ProjectileOwner) -> Self {
         Projectile {
-            hitbox: Bounds::new(x, y, 6, 6),
+            hitbox: Bounds::new(x, y, 16, 16),
             x,
             y,
             velocity,
@@ -39,7 +39,7 @@ impl Projectile {
         }
     }
 
-    pub fn update(&mut self, player: &mut Player, enemies: &mut Vec<Enemy>) {
+    pub fn update(&mut self, player: &mut Player, enemies: &mut Vec<Enemy>, powerups: &mut Vec<PowerUp>) {
         if !self.collided {
             let radian_angle = self.angle.to_radians();
             self.x += self.velocity * radian_angle.cos();
@@ -67,7 +67,7 @@ impl Projectile {
                 ProjectileOwner::Player => {
                     for enemy in enemies.iter_mut() {
                         if self.hitbox.intersects(&enemy.hitbox) && !enemy.destroyed {
-                            enemy.take_damage(player, self.damage);
+                            enemy.take_damage(player, self.damage, powerups);
                             self.collided = true;
                             self.destroyed = true;
                             break;
@@ -83,64 +83,52 @@ impl Projectile {
     }
 
     pub fn draw(&self) {
-        let sprite = match self.projectile_owner {
-            ProjectileOwner::Enemy => "projectile_enemy",
-            ProjectileOwner::Player => "projectile_player",
-        };
-        sprite!(
-            &sprite,
-            x = self.x,
-            y = self.y
-        );
-        
-        // Add festive particle trail
         let tick = turbo::time::tick() as i32;
-        match self.projectile_owner {
-            ProjectileOwner::Player => {
-                // Snowball/candy cane sparkle trail
-                if tick % 3 == 0 {
-                    let trail_color = if tick % 6 < 3 { 0xffffffaa } else { 0x88ccffaa };
-                    rect!(
-                        x = self.x as i32 + 2,
-                        y = self.y as i32 + 6,
-                        w = 2,
-                        h = 2,
-                        color = trail_color
-                    );
-                }
-            }
-            ProjectileOwner::Enemy => {
-                // Enemy projectile (fruitcake/dark magic) trail
-                if tick % 4 == 0 {
-                    rect!(
-                        x = self.x as i32 + 2,
-                        y = self.y as i32 - 2,
-                        w = 2,
-                        h = 2,
-                        color = 0x8b4513aa  // Brown (fruitcake)
-                    );
-                }
-            }
-        }
-    }
-    
-    /// Draw explosion effect when projectile is destroyed (confetti burst)
-    pub fn draw_explosion(&self) {
+        
+        // Show hit sprite when collided, otherwise show normal projectile
         if self.collided {
-            let tick = turbo::time::tick() as i32;
-            // Confetti burst effect
+            let hit_sprite = match self.projectile_owner {
+                ProjectileOwner::Player => "projectile_player_hit",
+                ProjectileOwner::Enemy => "projectile_enemy_hit",
+            };
+            sprite!(hit_sprite, x = self.x, y = self.y);
+            
+            // Confetti burst effect on hit
             for i in 0..6 {
                 let angle = (i as f32 * 60.0).to_radians();
                 let dist = 4.0 + (tick % 8) as f32;
                 let px = self.x + angle.cos() * dist;
                 let py = self.y + angle.sin() * dist;
                 let color = match i % 4 {
-                    0 => 0xff0000ff, // Red
-                    1 => 0x00ff00ff, // Green
-                    2 => 0xffd700ff, // Gold
-                    _ => 0xffffffff, // White
+                    0 => 0xff0000ff,
+                    1 => 0x00ff00ff,
+                    2 => 0xffd700ff,
+                    _ => 0xffffffff,
                 };
                 rect!(x = px as i32, y = py as i32, w = 2, h = 2, color = color);
+            }
+            return;
+        }
+        
+        match self.projectile_owner {
+            ProjectileOwner::Player => {
+                sprite!("projectile_player", x = self.x, y = self.y, w = 12, h = 12);
+                // Snowball sparkle trail
+                if tick % 3 == 0 {
+                    let trail_color = if tick % 6 < 3 { 0xffffffaa } else { 0x88ccffaa };
+                    rect!(x = self.x as i32 + 2, y = self.y as i32 + 6, w = 2, h = 2, color = trail_color);
+                }
+            }
+            ProjectileOwner::Enemy => {
+                sprite!("projectile_enemy", x = self.x, y = self.y);
+                // Festive red/green spark trail
+                let spark_color = if tick % 8 < 4 { 0xff4444cc } else { 0x44ff44cc };
+                rect!(x = self.x as i32 + 6, y = self.y as i32 - 3, w = 3, h = 3, color = spark_color);
+                // Coal dust trail
+                if tick % 3 == 0 {
+                    let smoke_offset = (tick % 6) - 3;
+                    rect!(x = self.x as i32 + 5 + smoke_offset, y = self.y as i32 - 5, w = 4, h = 4, color = 0x33333366);
+                }
             }
         }
     }
