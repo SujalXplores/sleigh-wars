@@ -3,7 +3,8 @@
 > Pilot Santa's weaponized sleigh-starship through a snowy neon galaxy to protect Christmas deliveries!
 
 ![Turbo Game](https://img.shields.io/badge/Turbo-Game-red)
-![Rust](https://img.shields.io/badge/Rust-2021-orange)
+![Rust](https://img.shields.io/badge/Rust-2024-orange)
+![Version](https://img.shields.io/badge/Version-0.1.0-blue)
 ![Resolution](https://img.shields.io/badge/Resolution-256x512-blue)
 
 ## 🎮 Overview
@@ -17,14 +18,40 @@ The galaxy is under attack! Evil snowmen, corrupted elves, and mischievous pengu
 - Dynamic background with aurora borealis and falling snow
 - Polished UI with animated menus
 
+## Game Elements
+
+### Power-ups
+| Sprite | Name | Description |
+|--------|------|-------------|
+| ![Santa Hat](sprites/santa_hat.png) | Santa Hat | Triple bullet spread shot for 20 seconds |
+| ![Candy Stick](sprites/candy_stick.png) | Candy Stick | Speed boost for 8 seconds |
+| ![Cookie](sprites/cookie.png) | Cookie | Restore 1 HP |
+| ![Present](sprites/present.png) | Present | Gain 1 bomb |
+| ![Star](sprites/star.gif) | Star | Increase max HP by 1 and restore 1 HP |
+
+### Enemies
+| Sprite | Name | Description |
+|--------|------|-------------|
+| ![Snowman](sprites/snowman.png) | Evil Snowman | HP: 6, Points: 25, Zigzags while descending, shoots rarely |
+| ![Elf](sprites/elf.png) | Corrupted Elf | HP: 3, Points: 20, Moves straight down, shoots frequently |
+| ![Penguin](sprites/penguin.png) | Mischievous Penguin | HP: 2, Points: 10, Erratic horizontal movement, shoots moderately |
+
+### Player & Projectiles
+| Sprite | Name | Description |
+|--------|------|-------------|
+| ![Santa Sleigh](sprites/santa_sleigh.png) | Santa's Sleigh | Your weaponized sleigh-starship |
+| ![Player Projectile](sprites/projectile_player.gif) | Snowball | Your primary weapon |
+| ![Enemy Projectile](sprites/projectile_enemy.gif) | Enemy Projectile | Dodge these! |
+
 ## 🎮 Controls
 
 | Input | Action |
 |-------|--------|
 | Arrow Keys | Move |
-| Z / A | Fire |
-| X / B | Use Bomb |
-| Enter / Start | Pause |
+| Space | Fire |
+| B | Use Bomb |
+| P | Pause |
+| Enter | Resume (when paused) |
 
 ## 🚀 Quick Start
 
@@ -58,9 +85,9 @@ src/
 ## 🔧 Tech Stack
 
 - **Engine**: Turbo Game Engine
-- **Language**: Rust (2021 edition)
+- **Language**: Rust (2024 edition)
 - **Target**: WebAssembly
-- **SDK**: turbo-genesis-sdk 5.0.0
+- **SDK**: turbo-genesis-sdk 5.2.1
 
 ---
 
