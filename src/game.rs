@@ -27,9 +27,9 @@ impl GameState {
             start_tick: 0,
             menu_selection: 0,
             player: Player::new(),
-            enemies: vec![],
-            projectiles: vec![],
-            powerups: vec![],
+            enemies: Vec::with_capacity(MAX_ENEMIES as usize),
+            projectiles: Vec::with_capacity(100),
+            powerups: Vec::with_capacity(10),
         }
     }
 

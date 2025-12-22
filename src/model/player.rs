@@ -133,6 +133,10 @@ impl Player {
             return;
         }
 
+        if projectiles.len() >= MAX_PROJECTILES {
+            return;
+        }
+
         self.shoot_timer = FIRE_RATE;
 
         if self.spread_shot_timer > 0 {

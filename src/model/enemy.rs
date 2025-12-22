@@ -107,7 +107,7 @@ impl Enemy {
     }
 
     fn try_shoot(&self, projectiles: &mut Vec<Projectile>, player: &Player) {
-        if random::u32() % self.enemy_type.shoot_chance() == 0 {
+        if random::u32() % self.enemy_type.shoot_chance() == 0 && projectiles.len() < MAX_PROJECTILES {
             let angle = ((player.y() - self.y).atan2(player.x() - self.x)).to_degrees();
             projectiles.push(Projectile::new(
                 self.x + (self.hitbox.w() as f32 * 0.5) - 3.0,
@@ -126,7 +126,7 @@ impl Enemy {
     }
 
     fn maybe_spawn_powerup(&self, powerups: &mut Vec<PowerUp>) {
-        if random::u32() % 100 < POWERUP_DROP_CHANCE {
+        if random::u32() % 100 < POWERUP_DROP_CHANCE && powerups.len() < 10 {
             powerups.push(PowerUp::new(self.x, self.y));
         }
     }
